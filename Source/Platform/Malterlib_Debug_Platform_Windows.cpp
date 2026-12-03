@@ -394,7 +394,7 @@ void NMib::NSys::fg_Debug_ReleaseStackTraceInfo(CStackTraceInfo *_pInfo)
 		return SubSystem.f_ReleaseStackTraceInfo(_pInfo);
 }
 
-namespace
+namespace NMib::NDebug::NPlatform
 {
 	// Users cannot see dialogs from a hidden window station or from session 0, even on its WinSta0.
 	// Require a confirmed interactive station to avoid waiting indefinitely for an answer.
@@ -458,7 +458,7 @@ NMib::EDebugCheckFailureAction NMib::NSys::fg_Debug_ReportContractFailure(ch8 co
 				return 0;
 			}
 
-			if (fg_GetSys()->f_GetRunningAsDaemon() || !fg_HasInteractiveWindowStation())
+			if (fg_GetSys()->f_GetRunningAsDaemon() || !NDebug::NPlatform::fg_HasInteractiveWindowStation())
 			{
 				Ret = EDebugCheckFailureAction_Break;
 				return 0;

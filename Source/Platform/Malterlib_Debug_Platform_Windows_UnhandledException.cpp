@@ -32,6 +32,7 @@ namespace NMib
 					, NMib::NStr::CStrNonTracked const &_FileNameDump
 					, NMib::NStr::CStrNonTracked const &_FileNameMetadata
 					, bool _bAllowContinue
+					, bool _bConsoleOutput
 				)
 				-> bool
 			;
@@ -1090,10 +1091,25 @@ namespace NMib
 
 							if (_bDisplayGUI)
 							{
-								if (SubSystem.m_fCrashDumpUserNotifyFunction && !NMib::NSys::fg_ConsoleErrorOutputValid())
+								bool bConsoleOutput = NMib::NSys::fg_ConsoleErrorOutputValid();
+								if (SubSystem.m_fCrashDumpUserNotifyFunction && !bConsoleOutput)
 									bContinue = (*(SubSystem.m_fCrashDumpUserNotifyFunction))(_Message, ProgramName, SupportEmail, FileName, FileNameDumpMini, FileNameDump, bCanContinue);
-								else
-									bContinue = fg_DefaultCrashDumpUserNotify(_Message, ProgramName, SupportEmail, FileName, FileNameDumpMini, FileNameDump, FileNameMetadata, bCanContinue);
+								else if (bConsoleOutput || fg_HasInteractiveWindowStation()) // Stderr can carry the report when a dialog would hang waiting for an answer
+								{
+									bContinue = fg_DefaultCrashDumpUserNotify
+										(
+											_Message
+											, ProgramName
+											, SupportEmail
+											, FileName
+											, FileNameDumpMini
+											, FileNameDump
+											, FileNameMetadata
+											, bCanContinue
+											, bConsoleOutput
+										)
+									;
+								}
 							}
 						}
 
@@ -1151,6 +1167,7 @@ namespace NMib
 					, NStr::CStrNonTracked const &_FileNameDump
 					, NStr::CStrNonTracked const &_FileNameMetadata
 					, bool _bAllowContinue
+					, bool _bConsoleOutput
 				)
 				-> bool
 			{
@@ -1273,7 +1290,7 @@ namespace NMib
 					}
 				}
 
-				if (NMib::NSys::fg_ConsoleErrorOutputValid())
+				if (_bConsoleOutput)
 				{
 					DMibConErrOut("{}" DMibNewLine, MessageText);
 					if (_CustomMessage.f_IsEmpty())

@@ -118,6 +118,7 @@ namespace NMib
 			};
 
 			CSubSystem_Debug_Platform_Windows &fg_Debug_Platfrom_Windows();
+			bool fg_HasInteractiveWindowStation();
 		}
 	}
 }
