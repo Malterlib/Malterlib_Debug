@@ -39,95 +39,101 @@ namespace NMib::NDebug::NRemoteDebugger
 	// Special requirement for CPacketHeader: Size of in-mem struct == Size of serialised struct.
 	struct CPacketHeader
 	{
-		uint8 m_Channel;
-		uint8 m_Padding;
-		uint16 m_PacketID;
-		uint32 m_nBytes;
-
 		template <typename tf_CStream>
 		void f_Read(tf_CStream &_Stream);
 
 		template <typename tf_CStream>
 		void f_Write(tf_CStream &_Stream) const;
+
+		uint8 m_Channel;
+		uint8 m_Padding;
+		uint16 m_PacketID;
+		uint32 m_nBytes;
 	};
 
 	// Sys Packets
 
 	struct CSysPacket_Initialize
 	{
-		uint32 m_Features;
-
 		template <typename tf_CStream>
 		void f_Read(tf_CStream &_Stream);
 
 		template <typename tf_CStream>
 		void f_Write(tf_CStream &_Stream) const;
+
+		uint32 m_Features;
 	};
 
 	struct CSysPacket_ClientConnect
 	{
-		uint64 m_PID;
-
 		template <typename tf_CStream>
 		void f_Read(tf_CStream &_Stream);
 
 		template <typename tf_CStream>
 		void f_Write(tf_CStream &_Stream) const;
+
+		uint64 m_PID;
 	};
 
 	// Mem Packets
 
 	struct CMemPacket_AllocatorName
 	{
-		uint64 m_ThreadID;
-		uint64 m_MemoryAllocator;
-		NStr::CStrNonTracked m_Name;
-
 		template <typename tf_CStream>
 		void f_Read(tf_CStream &_Stream);
 
 		template <typename tf_CStream>
 		void f_Write(tf_CStream &_Stream) const;
+
+		uint64 m_ThreadID;
+		uint64 m_MemoryAllocator;
+		NStr::CStrNonTracked m_Name;
 	};
 
 	struct CMemPacket_AllocatorDelete
 	{
-		uint64 m_ThreadID;
-		uint64 m_MemoryAllocator;
-
 		template <typename tf_CStream>
 		void f_Read(tf_CStream &_Stream);
 
 		template <typename tf_CStream>
 		void f_Write(tf_CStream &_Stream) const;
+
+		uint64 m_ThreadID;
+		uint64 m_MemoryAllocator;
 	};
 
 	struct CMemPacket_ScopeEnter
 	{
-		uint64 m_ThreadID;
-		uint64 m_MemoryAllocator;
-
 		template <typename tf_CStream>
 		void f_Read(tf_CStream &_Stream);
 
 		template <typename tf_CStream>
 		void f_Write(tf_CStream &_Stream) const;
+
+		uint64 m_ThreadID;
+		uint64 m_MemoryAllocator;
 	};
 
 	struct CMemPacket_ScopeExit
 	{
-		uint64 m_ThreadID;
-		uint64 m_MemoryAllocator;
-
 		template <typename tf_CStream>
 		void f_Read(tf_CStream &_Stream);
 
 		template <typename tf_CStream>
 		void f_Write(tf_CStream &_Stream) const;
+
+		uint64 m_ThreadID;
+		uint64 m_MemoryAllocator;
 	};
 
 	struct CMemPacket_Alloc
 	{
+		template <typename tf_CStream>
+		void f_Read(tf_CStream &_Stream);
+
+		template <typename tf_CStream>
+		void f_Write(tf_CStream &_Stream) const;
+
 		uint64 m_ThreadID;
 		uint64 m_MemoryAllocator;
 		uint64 m_Address;
@@ -135,16 +141,16 @@ namespace NMib::NDebug::NRemoteDebugger
 		uint64 m_RequestedSize;
 		uint64 m_ReturnedSize;
 		fp32 m_nBytesOverhead;
-
-		template <typename tf_CStream>
-		void f_Read(tf_CStream &_Stream);
-
-		template <typename tf_CStream>
-		void f_Write(tf_CStream &_Stream) const;
 	};
 
 	struct CMemPacket_Resize
 	{
+		template <typename tf_CStream>
+		void f_Read(tf_CStream &_Stream);
+
+		template <typename tf_CStream>
+		void f_Write(tf_CStream &_Stream) const;
+
 		uint64 m_ThreadID;
 		uint64 m_MemoryAllocator;
 		uint64 m_OldAddress;
@@ -153,16 +159,16 @@ namespace NMib::NDebug::NRemoteDebugger
 		uint64 m_RequestedSize;
 		uint64 m_ReturnedSize;
 		fp32 m_nBytesOverhead;
-
-		template <typename tf_CStream>
-		void f_Read(tf_CStream &_Stream);
-
-		template <typename tf_CStream>
-		void f_Write(tf_CStream &_Stream) const;
 	};
 
 	struct CMemPacket_Realloc
 	{
+		template <typename tf_CStream>
+		void f_Read(tf_CStream &_Stream);
+
+		template <typename tf_CStream>
+		void f_Write(tf_CStream &_Stream) const;
+
 		uint64 m_ThreadID;
 		uint64 m_MemoryAllocator;
 		uint64 m_OldAddress;
@@ -171,82 +177,76 @@ namespace NMib::NDebug::NRemoteDebugger
 		uint64 m_RequestedSize;
 		uint64 m_ReturnedSize;
 		fp32 m_nBytesOverhead;
-
-		template <typename tf_CStream>
-		void f_Read(tf_CStream &_Stream);
-
-		template <typename tf_CStream>
-		void f_Write(tf_CStream &_Stream) const;
 	};
 
 	struct CMemPacket_Free
 	{
-		uint64 m_ThreadID;
-		uint64 m_MemoryAllocator;
-		uint64 m_Address;
-
 		template <typename tf_CStream>
 		void f_Read(tf_CStream &_Stream);
 
 		template <typename tf_CStream>
 		void f_Write(tf_CStream &_Stream) const;
+
+		uint64 m_ThreadID;
+		uint64 m_MemoryAllocator;
+		uint64 m_Address;
 	};
 
 	struct CMemPacket_GetSize
 	{
-		uint64 m_ThreadID;
-		uint64 m_MemoryAllocator;
-		uint64 m_Address;
-		uint64 m_Size;
-
 		template <typename tf_CStream>
 		void f_Read(tf_CStream &_Stream);
 
 		template <typename tf_CStream>
 		void f_Write(tf_CStream &_Stream) const;
+
+		uint64 m_ThreadID;
+		uint64 m_MemoryAllocator;
+		uint64 m_Address;
+		uint64 m_Size;
 	};
 
 	struct CMemPacket_Protect
 	{
+		template <typename tf_CStream>
+		void f_Read(tf_CStream &_Stream);
+
+		template <typename tf_CStream>
+		void f_Write(tf_CStream &_Stream) const;
+
 		uint64 m_ThreadID;
 		uint64 m_MemoryAllocator;
 		uint64 m_Address;
 		uint64 m_Size;
 		uint64 m_Protect;
-
-		template <typename tf_CStream>
-		void f_Read(tf_CStream &_Stream);
-
-		template <typename tf_CStream>
-		void f_Write(tf_CStream &_Stream) const;
 	};
 
 	struct CMemPacket_Commit
 	{
-		uint64 m_ThreadID;
-		uint64 m_MemoryAllocator;
-		uint64 m_Address;
-		uint64 m_Size;
-
 		template <typename tf_CStream>
 		void f_Read(tf_CStream &_Stream);
 
 		template <typename tf_CStream>
 		void f_Write(tf_CStream &_Stream) const;
+
+		uint64 m_ThreadID;
+		uint64 m_MemoryAllocator;
+		uint64 m_Address;
+		uint64 m_Size;
 	};
 
 	struct CMemPacket_Decommit
 	{
-		uint64 m_ThreadID;
-		uint64 m_MemoryAllocator;
-		uint64 m_Address;
-		uint64 m_Size;
-
 		template <typename tf_CStream>
 		void f_Read(tf_CStream &_Stream);
 
 		template <typename tf_CStream>
 		void f_Write(tf_CStream &_Stream) const;
+
+		uint64 m_ThreadID;
+		uint64 m_MemoryAllocator;
+		uint64 m_Address;
+		uint64 m_Size;
 	};
 }
 

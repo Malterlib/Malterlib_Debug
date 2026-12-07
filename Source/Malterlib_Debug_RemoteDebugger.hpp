@@ -28,10 +28,10 @@ namespace NMib::NDebug::NRemoteDebugger
 		m_StackTraceLevels = nLevels;
 
 		uint64 CurValue;
-		for (umint iL = 0; iL < nLevels; ++iL)
+		for (umint iLevel = 0; iLevel < nLevels; ++iLevel)
 		{
 			_Stream >> CurValue;
-			m_Stack[iL] = CurValue;
+			m_Stack[iLevel] = CurValue;
 		}
 	}
 
@@ -41,8 +41,8 @@ namespace NMib::NDebug::NRemoteDebugger
 	{
 		_Stream << (uint8)m_StackTraceLevels.f_Get();
 
-		for (umint iL = 0; iL < m_StackTraceLevels; ++iL)
-			_Stream << (uint64)m_Stack[iL];
+		for (umint iLevel = 0; iLevel < m_StackTraceLevels; ++iLevel)
+			_Stream << (uint64)m_Stack[iLevel];
 	}
 
 	template <typename t_CType>

@@ -33,9 +33,9 @@ namespace NMib::NDebug::NRemoteDebugger
 		: m_Address(fg_Move(_ToMove.m_Address))
 		, m_Port(_ToMove.m_Port)
 		, m_Features(_ToMove.m_Features)
-		, m_Dispatcher(fg_Move(_ToMove.m_Dispatcher))
-		, m_EventCallback(fg_Move(_ToMove.m_EventCallback))
-		, m_MemoryDispatcher(fg_Move(_ToMove.m_MemoryDispatcher))
+		, m_fDispatcher(fg_Move(_ToMove.m_fDispatcher))
+		, m_fEventCallback(fg_Move(_ToMove.m_fEventCallback))
+		, m_fMemoryDispatcher(fg_Move(_ToMove.m_fMemoryDispatcher))
 		, m_pMemoryReporter(_ToMove.m_pMemoryReporter)
 	{
 		_ToMove.m_Port = 0;
@@ -54,9 +54,9 @@ namespace NMib::NDebug::NRemoteDebugger
 		, mp_Mode(EMode_Listen)
 		, mp_ConnectionState(EState_None)
 	{
-		for (int i = 0; i < 1024; ++i)
+		for (int iBlock = 0; iBlock < 1024; ++iBlock)
 			mp_FreeDataBlocks.f_Insert(TCRemoteDebuggerPool<CDataBlock>::fs_New());
-		for (int i = 0; i < 1024; ++i)
+		for (int iPacket = 0; iPacket < 1024; ++iPacket)
 			mp_FreePackets.f_Insert(TCRemoteDebuggerPool<CPacket>::fs_New());
 	}
 
@@ -84,9 +84,9 @@ namespace NMib::NDebug::NRemoteDebugger
 			break;
 		}
 
-		for (int i = 0; i < 1024; ++i)
+		for (int iBlock = 0; iBlock < 1024; ++iBlock)
 			mp_FreeDataBlocks.f_Insert(TCRemoteDebuggerPool<CDataBlock>::fs_New());
-		for (int i = 0; i < 1024; ++i)
+		for (int iPacket = 0; iPacket < 1024; ++iPacket)
 			mp_FreePackets.f_Insert(TCRemoteDebuggerPool<CPacket>::fs_New());
 	}
 
@@ -250,7 +250,7 @@ namespace NMib::NDebug::NRemoteDebugger
 			Address.f_SetPort(mp_Port);
 
 			NTime::CStopwatch Stopwatch(true);
-			while (Stopwatch.f_GetTime().f_GetSecondsFraction() < 60.0f)
+			while (Stopwatch.f_GetTime() < 60.0)
 			{
 				try
 				{
@@ -753,13 +753,13 @@ namespace NMib::NDebug::NRemoteDebugger
 
 	void CServer::fp_EmitEvent(EServerEvent _Event)
 	{
-		if (!!mp_Settings.m_EventCallback)
+		if (!!mp_Settings.m_fEventCallback)
 		{
-			mp_Settings.m_Dispatcher
+			mp_Settings.m_fDispatcher
 				(
 					[this, _Event]()
 					{
-						mp_Settings.m_EventCallback(_Event);
+						mp_Settings.m_fEventCallback(_Event);
 					}
 				)
 			;

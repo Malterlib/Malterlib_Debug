@@ -30,8 +30,8 @@ namespace NMib::NDebug::NRemoteDebugger
 					umint nLevels = StackTrace.m_StackTraceLevels;
 					umint nLevelsSubOne = nLevels - 1;
 					umint Half = nLevels >> 1;
-					for (umint iL = 0; iL < Half; ++iL)
-						fg_Swap(StackTrace.m_Stack[iL], StackTrace.m_Stack[nLevelsSubOne - iL]);
+					for (umint iLevel = 0; iLevel < Half; ++iLevel)
+						fg_Swap(StackTrace.m_Stack[iLevel], StackTrace.m_Stack[nLevelsSubOne - iLevel]);
 				}
 			}
 		;
@@ -45,7 +45,7 @@ namespace NMib::NDebug::NRemoteDebugger
 				Packet.f_Read(Stream);
 				fReadStackTrace();
 
-				mp_Settings.m_MemoryDispatcher
+				mp_Settings.m_fMemoryDispatcher
 					(
 						[this, Packet, StackTrace]()
 						{
@@ -62,7 +62,7 @@ namespace NMib::NDebug::NRemoteDebugger
 				Packet.f_Read(Stream);
 				fReadStackTrace();
 
-				mp_Settings.m_MemoryDispatcher
+				mp_Settings.m_fMemoryDispatcher
 					(
 						[this, Packet, StackTrace]()
 						{
@@ -79,7 +79,7 @@ namespace NMib::NDebug::NRemoteDebugger
 				Packet.f_Read(Stream);
 				fReadStackTrace();
 
-				mp_Settings.m_MemoryDispatcher
+				mp_Settings.m_fMemoryDispatcher
 					(
 						[this, Packet, StackTrace]()
 						{
@@ -96,7 +96,7 @@ namespace NMib::NDebug::NRemoteDebugger
 				Packet.f_Read(Stream);
 				fReadStackTrace();
 
-				mp_Settings.m_MemoryDispatcher
+				mp_Settings.m_fMemoryDispatcher
 					(
 						[this, Packet, StackTrace]()
 						{
@@ -113,7 +113,7 @@ namespace NMib::NDebug::NRemoteDebugger
 				Packet.f_Read(Stream);
 				fReadStackTrace();
 
-				mp_Settings.m_MemoryDispatcher
+				mp_Settings.m_fMemoryDispatcher
 					(
 						[this, Packet, StackTrace]()
 						{
@@ -141,7 +141,7 @@ namespace NMib::NDebug::NRemoteDebugger
 				Packet.f_Read(Stream);
 				fReadStackTrace();
 
-				mp_Settings.m_MemoryDispatcher
+				mp_Settings.m_fMemoryDispatcher
 					(
 						[this, Packet, StackTrace]()
 						{
@@ -170,7 +170,7 @@ namespace NMib::NDebug::NRemoteDebugger
 				Packet.f_Read(Stream);
 				fReadStackTrace();
 
-				mp_Settings.m_MemoryDispatcher
+				mp_Settings.m_fMemoryDispatcher
 					(
 						[this, Packet, StackTrace]()
 						{
@@ -199,7 +199,7 @@ namespace NMib::NDebug::NRemoteDebugger
 				Packet.f_Read(Stream);
 				fReadStackTrace();
 
-				mp_Settings.m_MemoryDispatcher
+				mp_Settings.m_fMemoryDispatcher
 					(
 						[this, Packet, StackTrace]()
 						{
@@ -216,7 +216,7 @@ namespace NMib::NDebug::NRemoteDebugger
 				Packet.f_Read(Stream);
 				fReadStackTrace();
 
-				mp_Settings.m_MemoryDispatcher
+				mp_Settings.m_fMemoryDispatcher
 					(
 						[this, Packet, StackTrace]()
 						{
@@ -233,7 +233,7 @@ namespace NMib::NDebug::NRemoteDebugger
 				Packet.f_Read(Stream);
 				fReadStackTrace();
 
-				mp_Settings.m_MemoryDispatcher
+				mp_Settings.m_fMemoryDispatcher
 					(
 						[this, Packet, StackTrace]()
 						{
@@ -250,7 +250,7 @@ namespace NMib::NDebug::NRemoteDebugger
 				Packet.f_Read(Stream);
 				fReadStackTrace();
 
-				mp_Settings.m_MemoryDispatcher
+				mp_Settings.m_fMemoryDispatcher
 					(
 						[this, Packet, StackTrace]()
 						{
@@ -267,7 +267,7 @@ namespace NMib::NDebug::NRemoteDebugger
 				Packet.f_Read(Stream);
 				fReadStackTrace();
 
-				mp_Settings.m_MemoryDispatcher
+				mp_Settings.m_fMemoryDispatcher
 					(
 						[this, Packet, StackTrace]()
 						{

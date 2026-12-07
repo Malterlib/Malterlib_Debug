@@ -22,9 +22,6 @@ namespace NMib::NDebug::NRemoteDebugger
 	template <typename t_CType>
 	struct TCStackTrace
 	{
-		t_CType m_Stack[gc_nStackLevels];
-		zuint32 m_StackTraceLevels;
-
 		TCStackTrace();
 		~TCStackTrace();
 
@@ -34,6 +31,9 @@ namespace NMib::NDebug::NRemoteDebugger
 		void f_Write(tf_CStream &_Stream) const;
 
 		void f_Acquire();
+
+		t_CType m_Stack[gc_nStackLevels];
+		zuint32 m_StackTraceLevels;
 	};
 
 	struct CReportMemoryFromRemote //  : public NMemory::CGlobalReportMemory
@@ -111,16 +111,16 @@ namespace NMib::NDebug::NRemoteDebugger
 
 	struct CServerSettings
 	{
+		CServerSettings();
+		CServerSettings(CServerSettings &&_ToMove);
+
 		NStr::CStr m_Address;
 		uint16 m_Port;
 		EFeature m_Features;
-		NFunction::TCFunction<void (NFunction::TCFunction<void ()> &&_fFunction)> m_Dispatcher;
-		NFunction::TCFunction<void (EServerEvent _Event)> m_EventCallback;
-		NFunction::TCFunction<void (NFunction::TCFunction<void ()> &&_fFunction)> m_MemoryDispatcher; // Used for memory reporter calls.
+		NFunction::TCFunction<void (NFunction::TCFunction<void ()> &&_fFunction)> m_fDispatcher;
+		NFunction::TCFunction<void (EServerEvent _Event)> m_fEventCallback;
+		NFunction::TCFunction<void (NFunction::TCFunction<void ()> &&_fFunction)> m_fMemoryDispatcher; // Used for memory reporter calls.
 		CReportMemoryFromRemote *m_pMemoryReporter;
-
-		CServerSettings();
-		CServerSettings(CServerSettings &&_ToMove);
 	};
 
 	bool fg_RD_InitializeServer(CServerSettings &&_Settings); // Note: Callbacks will be moved out of _Settings.

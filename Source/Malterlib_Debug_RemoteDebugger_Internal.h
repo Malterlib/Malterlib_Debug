@@ -95,10 +95,12 @@ namespace NMib::NDebug::NRemoteDebugger
 		CDataBuffer const &f_Data();
 
 	private:
+		CPacketReference(CPacketReference const &_Other);
+
+		CPacketReference &operator = (CPacketReference const &_Other);
+
 		CPacket *mp_pPacket;
 		CConnection *mp_pConnection;
-		CPacketReference(CPacketReference const &_Other);
-		CPacketReference &operator = (CPacketReference const &_Other);
 	};
 
 	struct CConnection
@@ -121,52 +123,15 @@ namespace NMib::NDebug::NRemoteDebugger
 
 		struct CDataBlock
 		{
+			template <typename tf_CPacket>
+			void f_Fill(EChannel _Channel, EPacket _PacketID, tf_CPacket const &_Packet, TCStackTrace<umint> const *_pTrace);
+
 			EChannel m_Channel;
 			CDataBuffer m_Data;
 
 			DMibListLinkDS_Link(CConnection::CDataBlock, m_Link);
-
-			template <typename tf_CPacket>
-			void f_Fill(EChannel _Channel, EPacket _PacketID, tf_CPacket const &_Packet, TCStackTrace<umint> const *_pTrace);
 		};
 
-	private:
-		NStr::CStrNonTracked mp_Address;
-		uint16 mp_Port;
-
-		EMode mp_Mode;
-
-		NAtomic::TCAtomic<EState> mp_ConnectionState;
-
-		NNetwork::CSocket mp_Socket;
-
-		NThread::CSemaphoreAggregate *mp_pReportTo = nullptr;
-
-		NAtomic::TCAtomic<uint32> mp_bDataToSend;
-		NThread::CMutual mp_SendLock;
-		DMibListLinkDS_List(CConnection::CDataBlock, m_Link) mp_SendData;
-
-		NThread::CMutual mp_FreeDataBlocksLock;
-		DMibListLinkDS_List(CConnection::CDataBlock, m_Link) mp_FreeDataBlocks;
-		NThread::CEventAutoReset mp_FreeDataBlocksAvailable;
-
-		NThread::CMutual mp_ReceiveLock;
-		DMibListLinkDS_List(CPacket, m_Link) mp_ReceivedPackets;
-
-		NThread::CMutual mp_FreePacketsLock;
-		DMibListLinkDS_List(CPacket, m_Link) mp_FreePackets;
-		NThread::CEventAutoReset mp_FreePacketsAvailable;
-
-		NStorage::TCUniquePointer<NThread::CThreadObjectNonTracked, NMemory::CAllocator_NonTrackedHeap> mp_pThread;
-		NThread::CEvent mp_Initialized;
-
-		void fp_Process();
-		void fp_StartThread();
-
-		void fp_ReturnPacket(CPacket *_pPacket);
-		CPacket *fp_GetPacket();
-
-	public:
 		CConnection(NThread::CSemaphoreAggregate *_pReportTo); // Should be private. Do not use.
 		CConnection(EMode _Mode, NStr::CStrNonTracked const &_Address, uint16 _Port, NThread::CSemaphoreAggregate *_pReportTo);
 		~CConnection();
@@ -196,6 +161,41 @@ namespace NMib::NDebug::NRemoteDebugger
 
 	private:
 		friend struct CPacketReference;
+
+		void fp_Process();
+		void fp_StartThread();
+
+		void fp_ReturnPacket(CPacket *_pPacket);
+		CPacket *fp_GetPacket();
+
+		NStr::CStrNonTracked mp_Address;
+		uint16 mp_Port;
+
+		EMode mp_Mode;
+
+		NAtomic::TCAtomic<EState> mp_ConnectionState;
+
+		NNetwork::CSocket mp_Socket;
+
+		NThread::CSemaphoreAggregate *mp_pReportTo = nullptr;
+
+		NAtomic::TCAtomic<uint32> mp_bDataToSend;
+		NThread::CMutual mp_SendLock;
+		DMibListLinkDS_List(CConnection::CDataBlock, m_Link) mp_SendData;
+
+		NThread::CMutual mp_FreeDataBlocksLock;
+		DMibListLinkDS_List(CConnection::CDataBlock, m_Link) mp_FreeDataBlocks;
+		NThread::CEventAutoReset mp_FreeDataBlocksAvailable;
+
+		NThread::CMutual mp_ReceiveLock;
+		DMibListLinkDS_List(CPacket, m_Link) mp_ReceivedPackets;
+
+		NThread::CMutual mp_FreePacketsLock;
+		DMibListLinkDS_List(CPacket, m_Link) mp_FreePackets;
+		NThread::CEventAutoReset mp_FreePacketsAvailable;
+
+		NStorage::TCUniquePointer<NThread::CThreadObjectNonTracked, NMemory::CAllocator_NonTrackedHeap> mp_pThread;
+		NThread::CEvent mp_Initialized;
 	};
 
 	struct CReportMemoryToRemote;
@@ -212,6 +212,9 @@ namespace NMib::NDebug::NRemoteDebugger
 		CConnection *f_GetConnection();
 
 	private:
+		void fp_Process();
+		void fp_Initialize(EFeature _Features);
+
 		// The dispatcher will make an appearence later.
 		// 	TCFunction<void(TCFunction<void()>&&)> mp_Dispatcher;
 
@@ -228,9 +231,6 @@ namespace NMib::NDebug::NRemoteDebugger
 
 		NStr::CStrNonTracked mp_Address;
 		uint16 mp_Port;
-
-		void fp_Process();
-		void fp_Initialize(EFeature _Features);
 	};
 
 	struct CServer
@@ -245,6 +245,13 @@ namespace NMib::NDebug::NRemoteDebugger
 		uint64 f_GetClientPID() const;
 
 	private:
+		void fp_Process();
+		void fp_Process_Listening();
+		void fp_Process_Connected();
+		void fp_EmitEvent(EServerEvent _Event);
+
+		void fp_DecodeMemoryPacket(EPacket _Packet, CDataBuffer const &_Data);
+
 		CServerSettings mp_Settings;
 
 		NStorage::TCUniquePointer<CConnection, NMemory::CAllocator_NonTrackedHeap> mp_pConnection;
@@ -253,13 +260,6 @@ namespace NMib::NDebug::NRemoteDebugger
 		NThread::CEvent mp_ThreadStarted;
 
 		uint64 mp_ClientPID;
-
-		void fp_Process();
-		void fp_Process_Listening();
-		void fp_Process_Connected();
-		void fp_EmitEvent(EServerEvent _Event);
-
-		void fp_DecodeMemoryPacket(EPacket _Packet, CDataBuffer const &_Data);
 	};
 
 	struct CReportMemoryToRemote : public NMemory::CGlobalReportMemory
