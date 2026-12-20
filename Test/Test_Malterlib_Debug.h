@@ -33,7 +33,7 @@ struct CTest2
 {
 	struct CCompare
 	{
-		inline_small umint const &operator () (CTest2 const &_Node) const;
+		inline_small umint const &operator () (DMibReturnsPart() CTest2 const &_Node) const;
 	};
 
 	CTest2(int _Value);

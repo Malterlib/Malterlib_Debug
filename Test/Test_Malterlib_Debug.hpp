@@ -3,7 +3,7 @@
 
 #pragma once
 
-inline umint const &CTest2::CCompare::operator () (CTest2 const &_Node) const
+inline umint const &CTest2::CCompare::operator () (DMibReturnsPart() CTest2 const &_Node) const
 {
 	return _Node.m_Value;
 }
