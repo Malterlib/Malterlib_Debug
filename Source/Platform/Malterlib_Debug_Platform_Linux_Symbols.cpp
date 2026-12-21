@@ -193,8 +193,8 @@ namespace NMib
 							// Search for the filename by examining the containing line entry and
 							// then searching backwards if we don't find a file source entry.
 							{
-								char const *pFileName = "unknown";
-								dwarf_linesrc((*iUnit).m_pLines[iLine], const_cast<char **>(&pFileName), &Error);
+								char *pFileName = nullptr;
+								dwarf_linesrc((*iUnit).m_pLines[iLine], &pFileName, &Error);
 								/*
 								for (Dwarf_Signed iL = iLine; iL >= 0; --iL)
 								Dwarf_Signed iL = iLine;
@@ -205,7 +205,7 @@ namespace NMib
 									}
 								}
 								*/
-								FileName = pFileName;
+								FileName = pFileName ? pFileName : "unknown";
 							}
 
 							// Find function
