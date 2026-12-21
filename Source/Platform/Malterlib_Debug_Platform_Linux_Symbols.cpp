@@ -289,7 +289,7 @@ namespace NMib
 					return -1;
 			}
 
-			CFunction const *CSymbolsIndex::fp_LookupFunctionInUnit(umint _Address, CUnit const &_Unit) const
+			CFunction const *CSymbolsIndex::fp_LookupFunctionInUnit(umint _Address, DMibReturnsPart() CUnit const &_Unit) const
 			{
 				if (!(_Unit.m_Flags & CUnit::EFlag_ReadFunctions))
 				{

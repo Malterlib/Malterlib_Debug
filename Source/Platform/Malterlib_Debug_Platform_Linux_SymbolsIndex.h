@@ -81,7 +81,7 @@ namespace NMib
 
 			private:
 				Dwarf_Signed fp_LookupLineInUnit(umint _Address, CUnit const &_Unit) const;
-				CFunction const *fp_LookupFunctionInUnit(umint _Address, CUnit const &_Unit) const;
+				CFunction const *fp_LookupFunctionInUnit(umint _Address, DMibReturnsPart() CUnit const &_Unit) const;
 				bool fp_CollectUnits();
 				bool fp_IndexUnitFunctions(CUnit &_Unit) const;
 				bool fp_CollectFunction(Dwarf_Die _pDie, CUnit &_Unit) const;
