@@ -30,7 +30,7 @@ namespace NMib
 			}
 
 			template <typename tf_FCompare, typename tf_CFind>
-			aint fg_BinarySearchLowerBound(umint _nItems, tf_FCompare &&_fCompare, tf_CFind const &_ToFind)
+			aint fg_BinarySearchLowerBound(umint _nItems, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, tf_CFind const &_ToFind)
 			{
 				umint Len = _nItems;
 
